@@ -342,14 +342,14 @@
   <div class="section-head"><div class="eyebrow">About</div><h2>部について</h2></div>
   <div class="about-grid">
     <div class="card">
-      <p style="margin-top:0">帝京大学男子ラクロス部 CAVALIERS は、関東学生ラクロスリーグ2部で戦うチームです。</p>
+      <p style="margin-top:0">帝京大学男子ラクロス部 CAVALIERS は、関東学生ラクロスリーグ<span class="cur-div">2部</span>で戦うチームです。</p>
       <p>練習では、ラクロスの基本的な技術からフィジカルまでを鍛えています。競技で勝つことに加えて、社会でも通用する人材を輩出することを目指し、日々の活動に取り組んでいます。</p>
       <p style="margin-bottom:0">リーグ戦のほか、1年生のウィンターステージや2年生のあすなろカップなど、学年ごとの大会があります。部員が大会に向けて書いた記事は<a href="https://ameblo.jp/teikyo-boys-lax/" target="_blank" rel="noopener">ブログ</a>で読めます。</p>
     </div>
     <div class="card">
       <dl class="facts">
         <div><dt>チーム名</dt><dd>CAVALIERS</dd></div>
-        <div><dt>所属</dt><dd>関東学生リーグ 2部</dd></div>
+        <div><dt>所属</dt><dd>関東学生リーグ <span class="cur-div">2部</span></dd></div>
         <div><dt>練習場所</dt><dd>帝京大学 第一グラウンド<br><span style="font-weight:500;font-size:.85rem;color:var(--muted)">セブン-イレブンの横</span></dd></div>
       </dl>
     </div>
@@ -586,9 +586,16 @@
       if (idx >= 0) start = idx;
     } catch (e) {}
     show(start, false);
-    if (SEASONS[0] && SEASONS[0].div) {
-      const d = SEASONS[0].div.match(/^\d部/);
-      if (d) $('#heroLeague').textContent = `関東学生ラクロスリーグ ${d[0]}所属`;
+    // 所属リーグ：最新シーズンの部に、入れ替え戦の結果（up=昇格 / down=降格）を反映して自動表示
+    const latest = SEASONS[0];
+    const m = latest && latest.div && latest.div.match(/^(\d)部/);
+    if (m) {
+      let n = Number(m[1]);
+      if (latest.up) n -= 1;
+      if (latest.down) n += 1;
+      n = Math.max(1, n);
+      $('#heroLeague').textContent = `関東学生ラクロスリーグ ${n}部所属`;
+      $$('.cur-div').forEach(el => { el.textContent = `${n}部`; });
     }
   }
 
