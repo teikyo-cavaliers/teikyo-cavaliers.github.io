@@ -1,0 +1,618 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>帝京大学男子ラクロス部 CAVALIERS</title>
+<meta name="description" content="帝京大学男子ラクロス部 CAVALIERS のサイト。試合日程・結果、チーム紹介、ブログ。">
+<meta property="og:title" content="帝京大学男子ラクロス部 CAVALIERS">
+<meta property="og:description" content="試合日程・結果、チーム紹介、ブログ。">
+<meta property="og:image" content="assets/logo-emblem.png">
+<meta name="theme-color" content="#12144a">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="apple-touch-icon" href="assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;0,700;1,600;1,800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+</head><body>
+<style>
+  /* Layout: team-red hero band (like the club's logo artwork) over a navy/white site; colors taken from the CAVALIERS emblem */
+  :root {
+    --navy: #12144a;
+    --navy-2: #2a2e7a;
+    --accent: #d3121c;
+    --red-hi: #dd2a33;
+    --red-lo: #6c0a10;
+    --gold: #b49e6c;
+    --bg: #f4f4f8;
+    --card: #ffffff;
+    --text: #15173a;
+    --muted: #5d6078;
+    --line: #dcdde8;
+    --on-navy: #ffffff;
+    --ok: #1f8a4c;
+    --win: #d3121c;
+    --draw: #8a8ca3;
+    --font-display: "Kanit", "Arial Narrow", "Zen Kaku Gothic New", sans-serif;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0c24; --card: #15173a; --text: #e8e9f4; --muted: #a3a5c0; --line: #2a2d5a;
+      --navy: #090a2c; --navy-2: #3a3f96; --ok: #4cc583; --win: #e8333c; --draw: #6c6f8e; --gold: #c9b382; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0c24; --card: #15173a; --text: #e8e9f4; --muted: #a3a5c0; --line: #2a2d5a;
+    --navy: #090a2c; --navy-2: #3a3f96; --ok: #4cc583; --win: #e8333c; --draw: #6c6f8e; --gold: #c9b382; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.75; font-size: 15px; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--navy); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wrap {
+    max-width: 1040px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  section.wrap { padding-block: 64px; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.3; }
+  h2 { font-size: 1.55rem; margin: 0 0 6px; }
+  h3 { font-size: 1.1rem; }
+  .eyebrow { font-family: var(--font-display); font-style: italic; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; font-size: 0.85rem; text-transform: uppercase; }
+  .section-head { margin-bottom: 24px; }
+  .section-head h2 { font-weight: 900; }
+  .section-head h2::after { content: ""; display: block; width: 44px; height: 4px; margin-top: 10px; background: var(--gold); transform: skewX(-24deg); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .note { color: var(--muted); font-size: 0.8rem; margin: 10px 0 0; }
+  .btn {
+    display: inline-block; padding: 10px 20px; border-radius: 6px; border: 0; cursor: pointer;
+    background: var(--accent); color: var(--on-navy); font-weight: 700; text-decoration: none; font-size: 0.95rem; font-family: var(--font-body);
+  }
+  .btn.ghost { background: transparent; color: var(--on-navy); border: 1px solid #ffffff66; }
+
+  /* header */
+  header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--navy); color: var(--on-navy); border-bottom: 3px solid var(--accent); }
+  .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: 8px; gap: 8px; }
+  .brand { text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 42px; height: 42px; flex: none; filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }
+  .brand span { display: flex; flex-direction: column; line-height: 1.3; }
+  .brand b { font-size: 0.98rem; }
+  .brand small { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 0.72rem; color: var(--gold); letter-spacing: 0.14em; }
+  .tools { display: flex; gap: 8px; align-items: center; }
+  .icon-btn { background: none; border: 1px solid #ffffff55; color: var(--on-navy); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 0.8rem; font-family: var(--font-body); }
+  .menu-btn { display: none; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  nav a { text-decoration: none; font-size: 0.9rem; opacity: 0.9; }
+  nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 820px) {
+    .menu-btn { display: inline-block; }
+    header nav { display: none; width: 100%; }
+    header nav.open { display: block; }
+    header nav ul { flex-direction: column; gap: 0; padding-bottom: 8px; }
+    header nav li a { display: block; padding: 10px 2px; border-top: 1px solid #ffffff22; }
+  }
+
+  /* hero */
+  .hero {
+    color: var(--on-navy); position: relative; overflow: hidden;
+    background: radial-gradient(120% 90% at 70% 10%, var(--red-hi) 0%, #b8141c 45%, var(--red-lo) 100%);
+  }
+  .hero .ghost-word {
+    position: absolute; top: 0; bottom: 0; display: flex; align-items: center; pointer-events: none; user-select: none;
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 9vw, 7rem); letter-spacing: 0.06em; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px #ffffff38; writing-mode: vertical-rl; white-space: nowrap;
+  }
+  .hero .ghost-word.l { left: -0.12em; transform: rotate(180deg); }
+  .hero .ghost-word.r { right: -0.12em; }
+  .hero .wrap { padding-block: 56px 52px; position: relative; z-index: 1; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px 40px; align-items: center; }
+  .hero-grid > * { min-width: 0; }
+  .hero .emblem {
+    width: 100%; max-width: 420px; height: auto; justify-self: center;
+    filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 14px 22px #00000059);
+  }
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero .emblem { order: -1; max-width: min(72vw, 300px); }
+  }
+  .hero h1 { font-size: clamp(2rem, 6.4vw, 3.6rem); margin: 0; font-weight: 900; line-height: 1.2; letter-spacing: 0.02em; text-shadow: 0 2px 0 #00000033; }
+  .hero .team { font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.35rem); letter-spacing: 0.24em; line-height: 1; margin: 12px 0 18px; }
+  .hero .team::before { content: ""; display: inline-block; width: 28px; height: 3px; background: var(--gold); transform: skewX(-24deg); vertical-align: middle; margin-right: 12px; }
+  .hero .league { display: inline-block; font-size: 0.8rem; background: var(--navy); padding: 3px 12px; border-radius: 4px; margin-bottom: 24px; }
+  .hero .btn { background: var(--navy); }
+  .hero .btn.ghost { background: transparent; border-color: #ffffffaa; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .countdown { margin-top: 32px; display: inline-flex; gap: 6px 18px; flex-wrap: wrap; align-items: flex-end; }
+  .countdown .unit { text-align: center; }
+  .countdown b { display: block; font-family: var(--font-display); font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .countdown span { font-size: 0.72rem; opacity: 0.75; }
+  .countdown .label { font-size: 0.8rem; opacity: 0.85; align-self: center; max-width: 12em; line-height: 1.4; }
+
+  /* sns */
+  .sns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .sns a { display: flex; gap: 16px; align-items: center; text-decoration: none; transition: transform .15s, border-color .15s; }
+  .sns a:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .sns svg { flex: none; width: 44px; height: 44px; }
+  .sns .txt { min-width: 0; }
+  .sns .txt b { display: block; }
+  .sns .txt span { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+  .sns .arrow { margin-left: auto; color: var(--accent); font-family: var(--font-display); }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; }
+  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-grid > * { min-width: 0; }
+  .facts { display: grid; margin: 0; }
+  .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .facts div:last-child { border-bottom: 0; }
+  .facts dt { color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+  .facts dd { margin: 0; font-weight: 700; text-align: right; }
+  .practice { margin-top: 16px; }
+  .practice table { min-width: 0; }
+  .practice td.time { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+
+  /* schedule */
+  .next-match { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: center; border-left: 4px solid var(--accent); margin-bottom: 28px; }
+  .next-match .date { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .next-match .date small { display: block; font-size: 0.8rem; color: var(--muted); font-family: var(--font-body); margin-top: 4px; }
+  .next-match .body { min-width: 0; }
+  .next-match .tag { display: inline-block; font-size: 0.75rem; background: var(--accent); color: var(--on-navy); padding: 1px 8px; border-radius: 4px; margin-bottom: 4px; }
+  .next-match .vs { font-weight: 700; font-size: 1.05rem; }
+  .next-match .venue { color: var(--muted); font-size: 0.88rem; }
+  @media (max-width: 520px) { .next-match { grid-template-columns: 1fr; } }
+
+  .alltime { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 18px; color: var(--muted); font-size: 0.9rem; }
+  .alltime b { color: var(--text); font-family: var(--font-display); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+
+  .years { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: thin; }
+  .year {
+    flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 6px;
+    padding: 6px 12px; cursor: pointer; font-family: var(--font-display); font-size: 0.95rem; font-variant-numeric: tabular-nums;
+  }
+  .year .div { display: block; font-family: var(--font-body); font-size: 0.68rem; color: var(--muted); line-height: 1.2; }
+  .year.active { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+  .year.active .div { color: #ffffffcc; }
+
+  .season-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; align-items: flex-start; margin-bottom: 12px; }
+  .season-head h3 { margin: 0; }
+  .season-head .sub { color: var(--muted); font-size: 0.85rem; }
+  .record { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { font-size: 0.8rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pill.up { background: var(--accent); color: var(--on-navy); border-color: var(--accent); }
+  .pill.down { background: var(--draw); color: var(--on-navy); border-color: var(--draw); }
+
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 560px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 0.8rem; white-space: nowrap; }
+  td.num { font-variant-numeric: tabular-nums; font-family: var(--font-display); white-space: nowrap; }
+  td.venue { color: var(--muted); font-size: 0.85rem; }
+  .res { font-weight: 700; display: inline-block; min-width: 2em; text-align: center; border-radius: 4px; font-size: 0.8rem; padding: 1px 4px; }
+  .res.w { background: var(--win); color: var(--on-navy); }
+  .res.l { background: var(--line); color: var(--text); }
+  .res.d { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .res.x { background: transparent; color: var(--muted); font-weight: 500; }
+  .comp { font-size: 0.75rem; color: var(--accent); display: block; }
+
+  /* year plan: rows = events, 12 columns = Apr..Mar */
+  .plan {
+    display: grid; grid-template-columns: 170px repeat(12, minmax(50px, 1fr));
+    grid-auto-rows: minmax(56px, auto); min-width: 780px; align-items: stretch;
+  }
+  .plan > * { box-sizing: border-box; }
+  .plan .m {
+    font-family: var(--font-display); font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums;
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;
+    border-bottom: 1px solid var(--line); border-left: 1px dashed var(--line);
+  }
+  .plan .m.blank { border-left: 0; }
+  .plan .ev {
+    display: flex; flex-direction: column; justify-content: center; padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--line); min-width: 0; line-height: 1.4;
+  }
+  .plan .ev b { font-size: 0.95rem; }
+  .plan .ev span { color: var(--muted); font-size: 0.78rem; }
+  .plan .cell { border-bottom: 1px solid var(--line); border-left: 1px dashed var(--line); }
+  .plan .bar {
+    align-self: center; margin: 0 3px; height: 24px; padding: 0 2px; border-radius: 4px; background: var(--navy-2);
+    color: var(--on-navy); font-size: 0.7rem; line-height: 24px; display: block; text-align: center;
+    white-space: nowrap; overflow: hidden; z-index: 1; min-width: 0;
+  }
+  .plan .bar.league { background: var(--accent); }
+  .plan .bar.camp { background: var(--navy); }
+  .plan .bar.stage { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); font-weight: 700; }
+
+  /* join */
+  .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 720px) { .join-grid { grid-template-columns: 1fr; } }
+  .join-grid > * { min-width: 0; }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; margin-bottom: 4px; font-weight: 700; }
+  input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  textarea { min-height: 110px; resize: vertical; }
+  .req { color: var(--accent); }
+  .error { color: var(--accent); font-size: 0.82rem; min-height: 1.2em; }
+  .thanks { color: var(--ok); font-weight: 700; }
+  ul.check { padding-left: 1.2em; margin: 0; }
+  ul.check li { margin-bottom: 6px; }
+
+  footer { background: var(--navy); color: #ffffffcc; font-size: 0.85rem; border-top: 3px solid var(--accent); }
+  footer .word { height: 30px; width: auto; display: block; margin-bottom: 6px; filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }
+  footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; }
+  footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--on-navy); }
+
+  @media (max-width: 520px) { section.wrap { padding-block: 48px; } }
+
+  /* base (standalone) */
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  /* blog list */
+  .blog { margin-top: 14px; }
+  .blog h3 { margin: 0 0 6px; }
+  .blog ul { list-style: none; margin: 0; padding: 0; }
+  .blog li a { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .blog li:last-child a { border-bottom: 0; }
+  .blog li a:hover span { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .blog time { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* contact */
+  .contact p { margin: 0 0 16px; }
+  .contact .note { margin-top: 14px; }
+  .res.p { background: transparent; color: var(--accent); border: 1px solid var(--accent); font-weight: 700; }
+</style>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/logo-mark.png" alt="" width="42" height="42"><span><b>帝京大学男子ラクロス部</b><small>TEIKYO UNIV. CAVALIERS</small></span></a>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button">表示切替</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+    </div>
+    <nav id="nav" aria-label="ページ内">
+      <ul>
+        <li><a href="#sns">公式SNS・ブログ</a></li>
+        <li><a href="#about">部について</a></li>
+        <li><a href="#year">年間予定</a></li>
+        <li><a href="#schedule">日程・結果</a></li>
+        <li><a href="#join">入部案内</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <span class="ghost-word l" aria-hidden="true">CAVALIERS</span>
+  <span class="ghost-word r" aria-hidden="true">CAVALIERS</span>
+  <div class="wrap hero-grid">
+   <div>
+    <h1>帝京大学男子ラクロス部</h1>
+    <p class="team">CAVALIERS</p>
+    <div class="league" id="heroLeague">関東学生ラクロスリーグ 2部所属</div>
+    <div class="cta">
+      <a class="btn" href="#join">体験・お問い合わせ</a>
+      <a class="btn ghost" href="https://www.instagram.com/teikyolax_cavs/" target="_blank" rel="noopener">公式インスタグラム</a>
+    </div>
+    <div class="countdown" id="countdown" aria-live="off" hidden>
+      <span class="label" id="cdLabel"></span>
+      <div class="unit"><b id="cd-d">--</b><span>日</span></div>
+      <div class="unit"><b id="cd-h">--</b><span>時間</span></div>
+      <div class="unit"><b id="cd-m">--</b><span>分</span></div>
+      <div class="unit"><b id="cd-s">--</b><span>秒</span></div>
+    </div>
+   </div>
+   <img class="emblem" src="assets/logo-emblem.png" alt="CAVALIERS チームロゴ" width="720" height="685">
+  </div>
+</div>
+
+<section class="wrap" id="sns">
+  <div class="section-head"><div class="eyebrow">Official SNS</div><h2>公式SNS・ブログ</h2></div>
+  <div class="sns">
+    <a class="card" href="https://www.instagram.com/teikyolax_cavs/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a43a"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#7b3fe4"/></linearGradient></defs>
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#ig)"/>
+        <rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/>
+        <circle cx="24" cy="24" r="5.5" fill="none" stroke="#fff" stroke-width="3"/>
+        <circle cx="31.5" cy="16.5" r="1.8" fill="#fff"/>
+      </svg>
+      <div class="txt"><b>Instagram</b><span>@teikyolax_cavs</span></div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://ameblo.jp/teikyo-boys-lax/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#2d8c3c"/>
+        <path d="M14 15h20M14 22h20M14 29h13" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <circle cx="33" cy="33" r="4" fill="#fff"/>
+      </svg>
+      <div class="txt"><b>部員ブログ（アメブロ）</b><span>ameblo.jp/teikyo-boys-lax</span></div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+  <div class="card blog" id="blogCard" hidden>
+    <h3>ブログの新着記事</h3>
+    <ul id="blogList"></ul>
+  </div>
+</section>
+
+<section class="wrap" id="about">
+  <div class="section-head"><div class="eyebrow">About</div><h2>部について</h2></div>
+  <div class="about-grid">
+    <div class="card">
+      <p style="margin-top:0">帝京大学男子ラクロス部 CAVALIERS は、関東学生ラクロスリーグ2部で戦うチームです。</p>
+      <p>練習では、ラクロスの基本的な技術からフィジカルまでを鍛えています。競技で勝つことに加えて、社会でも通用する人材を輩出することを目指し、日々の活動に取り組んでいます。</p>
+      <p style="margin-bottom:0">リーグ戦のほか、1年生のウィンターステージや2年生のあすなろカップなど、学年ごとの大会があります。部員が大会に向けて書いた記事は<a href="https://ameblo.jp/teikyo-boys-lax/" target="_blank" rel="noopener">ブログ</a>で読めます。</p>
+    </div>
+    <div class="card">
+      <dl class="facts">
+        <div><dt>チーム名</dt><dd>CAVALIERS</dd></div>
+        <div><dt>所属</dt><dd>関東学生リーグ 2部</dd></div>
+        <div><dt>練習場所</dt><dd>帝京大学 第一グラウンド<br><span style="font-weight:500;font-size:.85rem;color:var(--muted)">セブン-イレブンの横</span></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="card practice table-scroll">
+    <h3 style="margin:0 0 8px">練習日</h3>
+    <table>
+      <thead><tr><th>曜日</th><th>開始</th></tr></thead>
+      <tbody>
+        <tr><td>火・水・金</td><td class="time">7:30〜</td></tr>
+        <tr><td>土・日</td><td class="time">8:00〜</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap" id="year">
+  <div class="section-head"><div class="eyebrow">Season</div><h2>年間予定</h2></div>
+  <div class="card table-scroll">
+    <div class="plan" id="plan"></div>
+  </div>
+</section>
+
+<section class="wrap" id="schedule">
+  <div class="section-head"><div class="eyebrow">Schedule &amp; Results</div><h2>日程・結果</h2></div>
+
+  <div class="card next-match" id="nextCard" hidden>
+    <div class="date" id="nextDate"></div>
+    <div class="body">
+      <span class="tag">次の試合</span>
+      <div class="vs" id="nextVs"></div>
+      <div class="venue" id="nextVenue"></div>
+    </div>
+  </div>
+
+  <div class="alltime" id="alltime"></div>
+  <div class="years" id="years" role="tablist" aria-label="シーズン"></div>
+
+  <div class="card">
+    <div class="season-head">
+      <div>
+        <h3 id="seasonTitle">読み込み中…</h3>
+        <div class="sub" id="seasonSub"></div>
+      </div>
+      <div class="record" id="seasonRecord"></div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>日付</th><th>対戦相手</th><th>スコア<br>（帝京-相手）</th><th>結果</th><th>会場</th></tr></thead>
+        <tbody id="games"></tbody>
+      </table>
+    </div>
+    <p class="note" id="seasonSource"></p>
+  </div>
+  <p class="note">日本ラクロス協会が公開している関東学生ラクロスリーグ戦（男子）の日程表・結果・星取表から、帝京大学の試合を抜き出して載せています。今シーズンの結果は毎日自動で更新されます。2009年以前の記録は、協会のアーカイブで公開されていないため載せていません。</p>
+</section>
+
+<section class="wrap" id="join">
+  <div class="section-head"><div class="eyebrow">Join us</div><h2>入部案内</h2></div>
+  <div class="join-grid">
+    <div class="card">
+      <h3 style="margin-top:0">こんな人を待っています</h3>
+      <ul class="check">
+        <li>大学で新しいスポーツに本気で挑戦したい人</li>
+        <li>経験者・未経験者どちらも歓迎</li>
+        <li>マネージャー・トレーナー志望の人も歓迎</li>
+      </ul>
+      <p class="note">新歓の情報は公式インスタグラムで発信されています。練習日と場所は「部について」に載せています。</p>
+    </div>
+    <div class="card contact">
+      <h3 style="margin-top:0">体験・お問い合わせ</h3>
+      <p>体験練習の申し込みや、部へのお問い合わせは、<b>公式インスタグラムのDM</b>にてお願いします。</p>
+      <a class="btn" href="https://ig.me/m/teikyolax_cavs" target="_blank" rel="noopener">インスタグラムでDMを送る</a>
+      <p class="note">ボタンが開かない場合は、Instagram で <b>@teikyolax_cavs</b> を検索してメッセージを送ってください。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img class="word" src="assets/logo-word.png" alt="CAVALIERS" width="170" height="30"><span>帝京大学男子ラクロス部</span></div>
+    <nav aria-label="公式SNS">
+      <a href="https://www.instagram.com/teikyolax_cavs/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://ameblo.jp/teikyo-boys-lax/" target="_blank" rel="noopener">ブログ</a>
+      <a href="https://www.lacrosse.gr.jp/event/collegiate-leagues/" target="_blank" rel="noopener">日本ラクロス協会</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // menu
+  const nav = $('#nav'), menuBtn = $('#menuBtn');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // theme toggle
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('lax-theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+  $('#themeBtn').addEventListener('click', () => {
+    const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const cur = root.getAttribute('data-theme') || (sysDark ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('lax-theme', next); } catch (e) {}
+  });
+
+  // ---- 年間予定（ここを書き換えると表が変わります）----
+  const PLAN = [
+    { name: "新歓", sub: "4月〜5月", from: 4, to: 5, cls: "" },
+    { name: "あすなろカップ", sub: "5月 ゴールデンウィーク・新2年生", from: 5, to: 5, cls: "stage", short: "あすなろ", small: true },
+    { name: "リーグ戦", sub: "7月〜11月・関東学生リーグ", from: 7, to: 11, cls: "league" },
+    { name: "夏合宿", sub: "8月", from: 8, to: 8, cls: "camp", short: "合宿" },
+    { name: "サマーステージ", sub: "夏・1年生", from: 8, to: 8, cls: "stage", short: "サマー" },
+    { name: "ウィンターステージ", sub: "12月・1年生", from: 12, to: 12, cls: "stage", short: "ウィンター", small: true }
+  ];
+  const MONTHS = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3];
+  const col = (m) => MONTHS.indexOf(m);
+  const at = (row, c, span) => `grid-row:${row};grid-column:${c} / span ${span || 1}`;
+  let planHtml = `<div class="m blank" style="${at(1, 1)}"></div>` +
+    MONTHS.map((m, i) => `<div class="m" style="${at(1, i + 2)}">${m}月</div>`).join('');
+  PLAN.forEach((p, r) => {
+    const row = r + 2;
+    planHtml += `<div class="ev" style="${at(row, 1)}"><b>${esc(p.name)}</b><span>${esc(p.sub)}</span></div>`;
+    MONTHS.forEach((m, i) => { planHtml += `<div class="cell" style="${at(row, i + 2)}"></div>`; });
+    const a = col(p.from), span = col(p.to) - a + 1;
+    const text = p.short || (span > 1 ? p.name : '');
+    const fs = p.small ? ';font-size:0.56rem;letter-spacing:-0.03em' : '';
+    planHtml += `<div class="bar ${p.cls}" style="${at(row, a + 2, span)}${fs}">${esc(text)}</div>`;
+  });
+  $('#plan').innerHTML = planHtml;
+
+  // ---- data ----
+  const load = (f) => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+
+  // next match + countdown
+  let timer = null;
+  function showNext(m) {
+    if (!m) { $('#countdown').hidden = true; $('#nextCard').hidden = true; return; }
+    const target = new Date(m.date);
+    const wd = '日月火水木金土'[target.getDay()];
+    const md = `${target.getMonth() + 1}/${target.getDate()}`;
+    const hm = m.timeKnown === false ? '時間未定' : `${target.getHours()}:${String(target.getMinutes()).padStart(2, '0')}`;
+    $('#cdLabel').textContent = `${md} ${m.title || '次の試合'}まで`;
+    $('#nextDate').innerHTML = `${target.getMonth() + 1}.${target.getDate()}<small>${target.getFullYear()}年（${wd}）${esc(hm)}</small>`;
+    $('#nextVs').textContent = `${m.title || ''}　vs ${m.vs || '未定'}`;
+    $('#nextVenue').textContent = [m.venue, m.note].filter(Boolean).join('　／　');
+    $('#countdown').hidden = false; $('#nextCard').hidden = false;
+    function tick() {
+      let ms = target - new Date();
+      if (ms <= 0) { $('#countdown').hidden = true; clearInterval(timer); return; }
+      const d = Math.floor(ms / 86400000); ms %= 86400000;
+      const h = Math.floor(ms / 3600000); ms %= 3600000;
+      const mi = Math.floor(ms / 60000);
+      const s = Math.floor((ms % 60000) / 1000);
+      $('#cd-d').textContent = d;
+      $('#cd-h').textContent = String(h).padStart(2, '0');
+      $('#cd-m').textContent = String(mi).padStart(2, '0');
+      $('#cd-s').textContent = String(s).padStart(2, '0');
+    }
+    tick(); clearInterval(timer); timer = setInterval(tick, 1000);
+  }
+
+  function result(g) {
+    if (g[7] === '予定') return 'p';
+    if (g[3] === null || g[4] === null) return 'x';
+    return g[3] > g[4] ? 'w' : g[3] < g[4] ? 'l' : 'd';
+  }
+  const label = { w: '勝', l: '負', d: '分', x: '中止', p: '予定' };
+  function tally(games) {
+    const r = { w: 0, l: 0, d: 0, gf: 0, ga: 0 };
+    games.forEach(g => {
+      const k = result(g);
+      if (k === 'x' || k === 'p') return;
+      r[k]++; r.gf += g[3]; r.ga += g[4];
+    });
+    return r;
+  }
+
+  function renderResults(SEASONS) {
+    const all = tally(SEASONS.flatMap(s => s.g));
+    $('#alltime').innerHTML =
+      `<span>${SEASONS[SEASONS.length - 1].y}〜${SEASONS[0].y}年の公式戦</span>` +
+      `<span><b>${all.w}</b> 勝</span><span><b>${all.l}</b> 敗</span><span><b>${all.d}</b> 分</span>` +
+      `<span>${SEASONS.length}シーズン</span>`;
+    const yearsEl = $('#years');
+    yearsEl.innerHTML = '';
+    SEASONS.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'year'; b.setAttribute('role', 'tab'); b.dataset.i = i;
+      b.innerHTML = `${s.y}<span class="div">${esc((s.div || '').replace('ブロック', ''))}</span>`;
+      b.addEventListener('click', () => show(i, true));
+      yearsEl.appendChild(b);
+    });
+    function show(i, remember) {
+      const s = SEASONS[i];
+      $$('.year').forEach(b => {
+        const on = Number(b.dataset.i) === i;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      const r = tally(s.g);
+      $('#seasonTitle').textContent = `${s.y}年　${s.name || ''}関東学生ラクロスリーグ戦`;
+      $('#seasonSub').textContent = (s.div || '') + (s.rank ? `　${s.rank}` : '');
+      let pills = `<span class="pill">${r.w}勝 ${r.l}敗 ${r.d}分</span><span class="pill">得点 ${r.gf} ／ 失点 ${r.ga}</span>`;
+      if (s.outcome) pills += `<span class="pill${s.up ? ' up' : ''}${s.down ? ' down' : ''}">${esc(s.outcome)}</span>`;
+      $('#seasonRecord').innerHTML = pills;
+      $('#games').innerHTML = s.g.map(g => {
+        const k = result(g);
+        const score = (k === 'x' || k === 'p') ? '—' : `${g[3]} - ${g[4]}`;
+        const comp = g[1] ? `<span class="comp">${esc(g[1])}</span>` : '';
+        const noteText = [g[6], k === 'p' && g[8] ? `${g[8]} 開始予定` : ''].filter(Boolean).join('・');
+        const note = noteText ? `<br><span style="font-size:.78rem;color:var(--muted)">${esc(noteText)}</span>` : '';
+        return `<tr><td class="num">${esc(g[0])}</td><td>${comp}${esc(g[2])}${note}</td><td class="num">${score}</td><td><span class="res ${k}">${label[k]}</span></td><td class="venue">${esc(g[5])}</td></tr>`;
+      }).join('');
+      $('#seasonSource').innerHTML = (s.note ? esc(s.note) + ' ' : '') +
+        (s.src ? `出典：<a href="${esc(s.src)}" target="_blank" rel="noopener">日本ラクロス協会 ${s.y}年 学生リーグ戦ページ</a>` : '');
+      if (remember) { try { localStorage.setItem('lax-year', String(s.y)); } catch (e) {} }
+    }
+    let start = 0;
+    try {
+      const y = Number(localStorage.getItem('lax-year'));
+      const idx = SEASONS.findIndex(s => s.y === y);
+      if (idx >= 0) start = idx;
+    } catch (e) {}
+    show(start, false);
+    if (SEASONS[0] && SEASONS[0].div) {
+      const d = SEASONS[0].div.match(/^\d部/);
+      if (d) $('#heroLeague').textContent = `関東学生ラクロスリーグ ${d[0]}所属`;
+    }
+  }
+
+  function renderBlog(blog) {
+    if (!blog || !blog.posts || !blog.posts.length) return;
+    $('#blogList').innerHTML = blog.posts.map(p =>
+      `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><time>${esc((p.date || '').replace(/-/g, '.'))}</time><span>${esc(p.title)}</span></a></li>`
+    ).join('');
+    $('#blogCard').hidden = false;
+  }
+
+  Promise.all([
+    load('data/results.json'),
+    load('data/site.json').catch(() => ({})),
+    load('data/blog.json').catch(() => null)
+  ]).then(([results, site, blog]) => {
+    renderResults(results.seasons);
+    const now = new Date();
+    const cands = [results.next, site.nextMatch].filter(m => m && m.date && new Date(m.date) > now)
+      .sort((a, b) => new Date(a.date) - new Date(b.date));
+    showNext(cands[0]);
+    renderBlog(blog);
+  }).catch(() => {
+    $('#seasonTitle').textContent = '試合結果を読み込めませんでした。ページを再読み込みしてください。';
+  });
+})();
+</script>
+
+</body></html>
