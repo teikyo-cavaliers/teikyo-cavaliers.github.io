@@ -1,0 +1,41 @@
+# 入れ替え戦の結果を日本ラクロス協会の日程表から読み取り、サイトの「○部所属」を自動更新する。
+# 入れ替え戦がある12月〜1月は毎日チェックし、結果が記録できたらそのシーズンはそれ以上何もしない。
+# 公開リポジトリは60日間まったく更新がないと定期実行が止まるため、毎月1日に止まらないよう空コミットを入れる。
+name: 入れ替え戦の結果チェック
+
+on:
+  schedule:
+    - cron: "0 13 * 12,1 *"  # 12月・1月の毎日 22:00（日本時間）
+    - cron: "0 0 1 * *"      # 毎月1日 9:00（日本時間）: 定期実行の維持
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 入れ替え戦の結果を確認して記録
+        run: python .github/scripts/check_playoff.py data/results.json
+
+      - name: 変更があれば公開
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/results.json; then
+            git add data/results.json
+            git commit -m "入れ替え戦の結果を自動記録"
+            git push
+          elif [ "$(( $(date +%s) - $(git log -1 --format=%ct) ))" -gt $(( 45 * 86400 )) ]; then
+            git commit --allow-empty -m "定期チェックの維持（変更なし）"
+            git push
+          fi
