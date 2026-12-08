@@ -1,0 +1,38 @@
+# 部のアメブロに新しい記事が出たら、サイトの「最新のブログ」を自動で更新する。
+name: ブログの最新記事を更新
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"  # 2時間ごと
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: RSS から最新記事を取得
+        run: python -B .github/scripts/update_blog.py data/blog.json
+
+      - name: 変更があれば公開
+        run: |
+          if ! git diff --quiet data/blog.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/blog.json
+            git commit -m "ブログの最新記事を自動更新"
+            git pull --rebase
+            git push
+          fi
